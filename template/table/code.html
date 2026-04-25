@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resident Directory - Civic Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8f9fa",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "tertiary-fixed-dim": "#ffb595",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed": "#cfe6f2",
+                        "primary": "#00408b",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#526772",
+                        "surface-tint": "#0e5bbb",
+                        "on-primary-fixed": "#001a40",
+                        "on-secondary-fixed": "#071e27",
+                        "outline": "#727784",
+                        "primary-fixed": "#d7e2ff",
+                        "on-tertiary-container": "#ffc5ac",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#424752",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "background": "#f8f9fa",
+                        "secondary-container": "#cfe6f2",
+                        "secondary": "#4c616c",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c2c6d4",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container": "#edeeef",
+                        "surface-dim": "#d9dadb",
+                        "surface-variant": "#e1e3e4",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface": "#191c1d",
+                        "on-background": "#191c1d",
+                        "tertiary": "#752b00",
+                        "inverse-primary": "#acc7ff",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary-fixed-variant": "#354a53",
+                        "on-primary-fixed-variant": "#004492",
+                        "tertiary-container": "#9b3c01",
+                        "secondary-fixed-dim": "#b4cad6",
+                        "primary-fixed-dim": "#acc7ff",
+                        "on-primary-container": "#bed2ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "primary-container": "#0057b7",
+                        "tertiary-fixed": "#ffdbcd",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Hidden on Mobile) -->
+<nav class="hidden md:flex h-screen w-72 fixed left-0 top-0 z-50 bg-slate-50 dark:bg-slate-900 bg-slate-100 dark:bg-slate-800 border-none flat no-shadow flex flex-col gap-y-2 py-6 h-full shadow-2xl shadow-blue-900/10 font-['Public_Sans'] text-sm font-medium text-blue-700 dark:text-blue-400 tap-highlight-transparent transform duration-200">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">maps_home_work</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-blue-800 dark:text-blue-100">Neighborhood Hub</h1>
+<p class="text-xs text-on-surface-variant">RT/RW Management</p>
+</div>
+</div>
+</div>
+<div class="flex-1 px-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 mx-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 dark:hover:text-blue-300 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-blue-600 dark:bg-blue-500 text-white rounded-full mx-2 my-1 px-4 py-3 shadow-lg shadow-blue-500/30" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Resident Directory</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 mx-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 dark:hover:text-blue-300 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Document Requests</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 mx-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 dark:hover:text-blue-300 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Financial Reports</span>
+</a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 px-4 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">campaign</span>
+                Broadcast Alert
+            </button>
+</div>
+<div class="mt-6 px-4 flex flex-col gap-2 border-t border-outline-variant/15 pt-4 mx-4">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 mx-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 dark:hover:text-blue-300 rounded-full transition-all text-xs" href="#">
+<span class="material-symbols-outlined text-sm">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 mx-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 dark:hover:text-blue-300 rounded-full transition-all text-xs" href="#">
+<span class="material-symbols-outlined text-sm">contact_support</span>
+<span>Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 flex flex-col min-h-screen">
+<!-- TopAppBar (Mobile & Web) -->
+<header class="docked full-width top-0 sticky z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl no-border shadow-sm shadow-blue-900/5 shadow-[0_12px_40px_rgba(25,28,29,0.06)] flex justify-between items-center px-8 py-4 w-full font-['Public_Sans'] tracking-tight antialiased">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+<h2 class="text-xl font-bold text-blue-900 dark:text-blue-200 tracking-tighter">Civic Curator</h2>
+</div>
+<div class="flex-1 max-w-md mx-8 hidden md:block">
+<div class="relative bg-surface-container-high rounded-full overflow-hidden flex items-center px-4 py-2 focus-within:ring-2 focus-within:ring-primary focus-within:bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none outline-none w-full text-sm placeholder:text-on-surface-variant/70 focus:ring-0 p-0 text-on-surface" placeholder="Search residents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 text-blue-700 dark:text-blue-400">
+<button class="hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-full scale-98 active:opacity-80 transition-all duration-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-full scale-98 active:opacity-80 transition-all duration-300">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<img alt="Administrator profile photo" class="w-10 h-10 rounded-full border border-outline-variant/15 object-cover" data-alt="professional headshot of a man in a blue shirt smiling against a light gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3YsO9_6hXQ_FTdO5fU9WSfZWmceKCDnVC0eCAdBOQrAJIa29KXqCGycz9NJOgDCGUa6zQGsiDJdmHlpCHmYWDwJXJ0WzoyibGBMrBRZbI2TXouK1Fbmi51Sx13PNUbhAAYK4hxaY50Rd1vw60hFqzMJJzHA6XsC2VTnF7CBESYmTHOrc1zZhRuDJNOhFqS654bSWRspAnhfjN2kCxbhXhYDsO3R4yAlUcL8gVidPkyXoBlod0Mce7UwPYIoDxr6VRRiAZXGlEnNqs"/>
+</div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 p-6 md:p-10 bg-surface">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+<div>
+<h1 class="text-3xl font-bold text-on-surface mb-2 tracking-tight">Resident Directory</h1>
+<p class="text-on-surface-variant text-sm">Manage and view all registered individuals in the neighborhood.</p>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 bg-surface-container-highest text-on-surface px-4 py-2 rounded-full text-sm font-medium hover:bg-surface-dim transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                        Filters
+                    </button>
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 bg-surface-container-highest text-on-surface px-4 py-2 rounded-full text-sm font-medium hover:bg-surface-dim transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export
+                    </button>
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-5 py-2 rounded-full text-sm font-bold shadow-sm shadow-primary/20 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                        Add Resident
+                    </button>
+</div>
+</div>
+<!-- Filters Section -->
+<div class="bg-surface-container-low p-4 rounded-xl mb-8 flex flex-wrap gap-4 items-center">
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-on-surface-variant">Block:</span>
+<select class="bg-surface-container-lowest border-none rounded-lg text-sm py-1.5 pl-3 pr-8 text-on-surface focus:ring-2 focus:ring-primary/50">
+<option>All Blocks</option>
+<option>Block A</option>
+<option>Block B</option>
+<option>Block C</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-on-surface-variant">Status:</span>
+<select class="bg-surface-container-lowest border-none rounded-lg text-sm py-1.5 pl-3 pr-8 text-on-surface focus:ring-2 focus:ring-primary/50">
+<option>All Statuses</option>
+<option>Permanent Resident</option>
+<option>Temporary</option>
+</select>
+</div>
+<div class="md:hidden w-full relative bg-surface-container-lowest rounded-full overflow-hidden flex items-center px-4 py-2 mt-2">
+<span class="material-symbols-outlined text-on-surface-variant mr-2 text-sm">search</span>
+<input class="bg-transparent border-none outline-none w-full text-sm placeholder:text-on-surface-variant/70 focus:ring-0 p-0 text-on-surface" placeholder="Search..." type="text"/>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(25,28,29,0.03)] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-xs uppercase tracking-wider font-semibold">
+<th class="p-4 rounded-tl-xl">Resident Info</th>
+<th class="p-4 hidden sm:table-cell">Address</th>
+<th class="p-4 hidden md:table-cell">Contact</th>
+<th class="p-4">Status</th>
+<th class="p-4 rounded-tr-xl text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-sm divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-sm">
+                                            AS
+                                        </div>
+<div>
+<div class="font-medium text-on-surface">Ahmad Setiawan</div>
+<div class="text-xs text-on-surface-variant">Male, 45</div>
+</div>
+</div>
+</td>
+<td class="p-4 hidden sm:table-cell">
+<div class="text-on-surface">Block A, No. 12</div>
+<div class="text-xs text-on-surface-variant">Jl. Mawar Indah</div>
+</td>
+<td class="p-4 hidden md:table-cell text-on-surface-variant">
+                                    0812-3456-7890
+                                </td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-sm bg-primary-fixed text-on-primary-fixed text-xs font-medium">
+                                        Resident
+                                    </span>
+</td>
+<td class="p-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-lg transition-colors" title="Edit">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-lg transition-colors" title="View Details">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-sm">
+                                            BW
+                                        </div>
+<div>
+<div class="font-medium text-on-surface">Budi Wijaya</div>
+<div class="text-xs text-on-surface-variant">Male, 32</div>
+</div>
+</div>
+</td>
+<td class="p-4 hidden sm:table-cell">
+<div class="text-on-surface">Block B, No. 05</div>
+<div class="text-xs text-on-surface-variant">Jl. Melati</div>
+</td>
+<td class="p-4 hidden md:table-cell text-on-surface-variant">
+                                    0856-1122-3344
+                                </td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-sm bg-secondary-container text-on-secondary-container text-xs font-medium">
+                                        Temporary
+                                    </span>
+</td>
+<td class="p-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-lg transition-colors" title="Edit">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-lg transition-colors" title="View Details">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-sm">
+                                            CS
+                                        </div>
+<div>
+<div class="font-medium text-on-surface">Citra Sari</div>
+<div class="text-xs text-on-surface-variant">Female, 28</div>
+</div>
+</div>
+</td>
+<td class="p-4 hidden sm:table-cell">
+<div class="text-on-surface">Block A, No. 15</div>
+<div class="text-xs text-on-surface-variant">Jl. Mawar Indah</div>
+</td>
+<td class="p-4 hidden md:table-cell text-on-surface-variant">
+                                    0811-9988-7766
+                                </td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-sm bg-primary-fixed text-on-primary-fixed text-xs font-medium">
+                                        Resident
+                                    </span>
+</td>
+<td class="p-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-lg transition-colors" title="Edit">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-lg transition-colors" title="View Details">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="bg-surface-container-low p-4 flex items-center justify-between text-sm text-on-surface-variant">
+<div>Showing 1 to 3 of 124 residents</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded bg-surface-container-highest hover:bg-surface-dim transition-colors disabled:opacity-50" disabled="">Prev</button>
+<button class="px-3 py-1 rounded bg-surface-container-highest hover:bg-surface-dim transition-colors">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Civic Curator - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f8f9fa",
+                      "on-secondary": "#ffffff",
+                      "surface-container-low": "#f3f4f5",
+                      "tertiary-fixed-dim": "#ffb595",
+                      "surface-container-high": "#e7e8e9",
+                      "secondary-fixed": "#cfe6f2",
+                      "primary": "#00408b",
+                      "on-error-container": "#93000a",
+                      "on-secondary-container": "#526772",
+                      "surface-tint": "#0e5bbb",
+                      "on-primary-fixed": "#001a40",
+                      "on-secondary-fixed": "#071e27",
+                      "outline": "#727784",
+                      "primary-fixed": "#d7e2ff",
+                      "on-tertiary-container": "#ffc5ac",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#424752",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "background": "#f8f9fa",
+                      "secondary-container": "#cfe6f2",
+                      "secondary": "#4c616c",
+                      "surface-container-lowest": "#ffffff",
+                      "outline-variant": "#c2c6d4",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface-container": "#edeeef",
+                      "surface-dim": "#d9dadb",
+                      "surface-variant": "#e1e3e4",
+                      "surface-bright": "#f8f9fa",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-surface": "#191c1d",
+                      "on-background": "#191c1d",
+                      "tertiary": "#752b00",
+                      "inverse-primary": "#acc7ff",
+                      "inverse-surface": "#2e3132",
+                      "on-secondary-fixed-variant": "#354a53",
+                      "on-primary-fixed-variant": "#004492",
+                      "tertiary-container": "#9b3c01",
+                      "secondary-fixed-dim": "#b4cad6",
+                      "primary-fixed-dim": "#acc7ff",
+                      "on-primary-container": "#bed2ff",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#360f00",
+                      "on-tertiary-fixed-variant": "#7c2e00",
+                      "primary-container": "#0057b7",
+                      "tertiary-fixed": "#ffdbcd",
+                      "error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Public Sans"
+                      ],
+                      "body": [
+                              "Public Sans"
+                      ],
+                      "label": [
+                              "Public Sans"
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+      </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar (Hidden on Mobile, Visible on md+) -->
+<nav class="hidden md:flex h-screen w-72 fixed left-0 top-0 z-50 bg-slate-50 dark:bg-slate-900 border-none flat no-shadow flex-col gap-y-2 py-6 h-full shadow-2xl shadow-blue-900/10">
+<!-- Header -->
+<div class="px-6 mb-8 flex items-center gap-4">
+<img alt="Neighborhood insignia" class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="a polished minimal geometric logo depicting abstract houses in deep blue on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1q1MlJ4NbOclHAbERUYmV5xThFQ2rAdGJqSUTrgIDRerps6O_3xO31l_6YwvRAuGu8Djk1ZYDTYlORt-S7Ufk5vsKYfgWkb1xkSRAHTcJwi2nShCwDE1EmG-Nulpql9q2CQiMZOUCeAEoIeNnYspc2LgklMiDHGAiswwT2_J8pn1hpJPhKDVWwiugDPheQvR_2ZAXHJohlz_MuUoYZK6RfawZg5IVztmgUmEIfxQSp0CsR9g75YPhPu1bwvVc0tnzOnvE_f4ilu88"/>
+<div>
+<h1 class="text-lg font-black text-blue-800 dark:text-blue-100 font-['Public_Sans'] tracking-tight">Neighborhood Hub</h1>
+<p class="text-xs text-slate-500 font-medium">RT/RW Management</p>
+</div>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 bg-blue-600 dark:bg-blue-500 text-white rounded-full mx-2 my-1 px-4 py-3 shadow-lg shadow-blue-500/30 font-['Public_Sans'] text-sm font-medium tap-highlight-transparent transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 mx-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 dark:hover:text-blue-300 rounded-full transition-all font-['Public_Sans'] text-sm font-medium tap-highlight-transparent transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Resident Directory
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 mx-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 dark:hover:text-blue-300 rounded-full transition-all font-['Public_Sans'] text-sm font-medium tap-highlight-transparent transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                Document Requests
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 mx-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 dark:hover:text-blue-300 rounded-full transition-all font-['Public_Sans'] text-sm font-medium tap-highlight-transparent transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Financial Reports
+            </a>
+</div>
+<!-- CTA & Footer -->
+<div class="px-6 mt-auto space-y-4">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-full py-3 px-4 shadow-md font-semibold text-sm flex justify-center items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+                Broadcast Alert
+            </button>
+<div class="pt-4 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 mx-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 dark:hover:text-blue-300 rounded-full transition-all font-['Public_Sans'] text-sm font-medium tap-highlight-transparent transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 mx-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 dark:hover:text-blue-300 rounded-full transition-all font-['Public_Sans'] text-sm font-medium tap-highlight-transparent transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+                    Support
+                </a>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-72 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl docked full-width top-0 sticky z-40 no-border shadow-sm shadow-blue-900/5 shadow-[0_12px_40px_rgba(25,28,29,0.06)] flex justify-between items-center px-8 py-4 w-full">
+<div class="flex items-center gap-4">
+<div class="md:hidden">
+<span class="text-xl font-bold text-blue-900 dark:text-blue-200 tracking-tighter font-['Public_Sans']">Civic Curator</span>
+</div>
+<!-- Search Bar -->
+<div class="hidden md:flex items-center bg-surface-container-low rounded-full px-4 py-2 w-64 focus-within:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-2 text-xl" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full text-on-surface placeholder-on-surface-variant outline-none" placeholder="Search residents, requests..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-full scale-98 active:opacity-80 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-full scale-98 active:opacity-80 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<img alt="Administrator profile photo" class="w-10 h-10 rounded-full object-cover ml-2 border-2 border-white shadow-sm" data-alt="close up portrait of a professional man in a crisp blue shirt smiling slightly against a soft blurred office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB637Kkx-FU5pjZR6l1jMRLmfaEQWFEJe2wBAFhUDgWBP3MSuVrsYT1x1tUuqUVaD9bt5qHm6jyBbQZTf2dCZPORDt1tdkD3JmjUnQactkE-gDxCaqkKlD_U5GLdZuqZDIxKEF8l75tqcPIIgsBwD2hKMrhUWw90rQu1PA5i09I-JM4LxdXCHwJZ0NrFbbVQ1DE35Rc0tvScIxJYGKVd4F8cyOQxqkWfLkfUfJi58WN0FF5MiZ3Oy4PE9C9rFSi2LdxTa3HRG19Lr0N"/>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 lg:p-12 max-w-7xl mx-auto w-full space-y-12">
+<!-- Page Header & Primary Action -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+<div>
+<h2 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Overview</h2>
+<p class="text-on-surface-variant text-lg">Good morning, here is the current state of RT 04.</p>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-full py-3 px-6 shadow-[0_12px_40px_rgba(25,28,29,0.06)] font-semibold flex justify-center items-center gap-2 hover:opacity-90 transition-opacity whitespace-nowrap">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                    Add New Resident
+                </button>
+</div>
+<!-- Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_12px_40px_rgba(25,28,29,0.06)] flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Total Residents</span>
+<div class="bg-primary-fixed/20 p-2 rounded-full text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="groups">groups</span>
+</div>
+</div>
+<div>
+<div class="text-4xl font-extrabold text-on-surface mb-1">482</div>
+<div class="text-xs text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                            +12 this month
+                        </div>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_12px_40px_rgba(25,28,29,0.06)] flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Families (KK)</span>
+<div class="bg-secondary-fixed/50 p-2 rounded-full text-secondary">
+<span class="material-symbols-outlined text-xl" data-icon="family_home">family_home</span>
+</div>
+</div>
+<div>
+<div class="text-4xl font-extrabold text-on-surface mb-1">145</div>
+<div class="text-xs text-on-surface-variant">Stable across quarter</div>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_12px_40px_rgba(25,28,29,0.06)] flex flex-col justify-between h-40 relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary-container/10 rounded-full blur-xl"></div>
+<div class="flex justify-between items-start relative z-10">
+<span class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Active Requests</span>
+<div class="bg-tertiary-fixed-dim/30 p-2 rounded-full text-tertiary-container">
+<span class="material-symbols-outlined text-xl" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+<div class="relative z-10">
+<div class="text-4xl font-extrabold text-on-surface mb-1">8</div>
+<div class="text-xs text-tertiary-container font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span>
+                            3 require urgent review
+                        </div>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_12px_40px_rgba(25,28,29,0.06)] flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Treasury Balance</span>
+<div class="bg-surface-container p-2 rounded-full text-on-surface">
+<span class="material-symbols-outlined text-xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-extrabold text-on-surface mb-1">Rp 45.2M</div>
+<div class="text-xs text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="arrow_upward">arrow_upward</span>
+                            Dues collection at 92%
+                        </div>
+</div>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Activity Feed -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-2xl font-bold text-on-surface tracking-tight">Recent Activity</h3>
+<button class="text-primary text-sm font-semibold hover:underline">View All</button>
+</div>
+<div class="bg-surface-container-low rounded-xl p-2 space-y-2">
+<!-- Activity Item 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex gap-4 items-start shadow-sm transition-all hover:shadow-[0_12px_40px_rgba(25,28,29,0.06)] cursor-pointer">
+<div class="mt-1 w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined" data-icon="draft">draft</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-semibold text-on-surface text-lg">New Domicile Letter Request</h4>
+<span class="text-xs text-on-surface-variant bg-surface px-2 py-1 rounded-sm">2h ago</span>
+</div>
+<p class="text-on-surface-variant text-sm">Budi Santoso (Block A4/12) requested a domicile letter for bank administration purposes.</p>
+<div class="mt-3 flex gap-2">
+<span class="bg-secondary-container text-on-secondary-container text-xs px-3 py-1 rounded-sm font-medium">Pending Review</span>
+</div>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex gap-4 items-start shadow-sm transition-all hover:shadow-[0_12px_40px_rgba(25,28,29,0.06)] cursor-pointer">
+<div class="mt-1 w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-semibold text-on-surface text-lg">Announcement Sent</h4>
+<span class="text-xs text-on-surface-variant bg-surface px-2 py-1 rounded-sm">Yesterday</span>
+</div>
+<p class="text-on-surface-variant text-sm">"Upcoming weekend gotong royong for park maintenance" was broadcasted to 140 families.</p>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex gap-4 items-start shadow-sm transition-all hover:shadow-[0_12px_40px_rgba(25,28,29,0.06)] cursor-pointer">
+<div class="mt-1 w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant shrink-0 relative overflow-hidden">
+<img alt="Resident photo" class="w-full h-full object-cover" data-alt="profile picture of a smiling middle aged asian woman with short black hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjiHlc14H3PDpSIHOP6ol3VVvYDetfODDsxvIS8eu6omh7JX8rCfvhXHPmF6YfHWFpBCAPcpLLRwR72XQnBLoxczIvzPONu21Aw9BA0KkMSrhKIB-YqUgh-B66_OhqtTRvmPLA4AYv6Le8sUJ7U4WLP8UBD9-RvgALi3ld0pnKbOSTLEuTgVoBgoLKnNzxU5gowEjBBpwPtF5rsyPi3G8DnWc7SiJLO2OX8gxaaEKaY1bqbs0fBOT-_mDsmz5xJWl9Nzim8FwNOPEB"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-semibold text-on-surface text-lg">Resident Profile Updated</h4>
+<span class="text-xs text-on-surface-variant bg-surface px-2 py-1 rounded-sm">Oct 24</span>
+</div>
+<p class="text-on-surface-variant text-sm">Siti Aminah updated contact information and vehicle details.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Calendar & Quick Actions -->
+<div class="space-y-8">
+<!-- High Priority Banner -->
+<div class="bg-tertiary-container rounded-xl p-6 relative overflow-hidden shadow-[0_12px_40px_rgba(25,28,29,0.06)]">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-3 text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="error">error</span>
+<span class="font-bold uppercase tracking-wider text-sm">Neighborhood Alert</span>
+</div>
+<h4 class="text-on-tertiary text-lg font-semibold mb-2">Water Service Interruption</h4>
+<p class="text-on-tertiary-container text-sm mb-4">Scheduled maintenance on Block C main pipeline tomorrow, 09:00 - 14:00.</p>
+<button class="bg-on-tertiary text-tertiary-container px-4 py-2 rounded-full text-sm font-bold hover:bg-surface transition-colors">Review Details</button>
+</div>
+</div>
+<!-- Upcoming Events -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_12px_40px_rgba(25,28,29,0.06)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold text-on-surface tracking-tight">Upcoming Events</h3>
+<button class="text-on-surface-variant p-1 hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+<div class="space-y-6">
+<!-- Event 1 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center min-w-[48px]">
+<span class="text-xs font-semibold text-primary uppercase">Oct</span>
+<span class="text-2xl font-black text-on-surface leading-none mt-1">28</span>
+</div>
+<div class="border-l-2 border-surface-variant pl-4 py-1">
+<h4 class="font-semibold text-on-surface mb-1">Monthly Posyandu</h4>
+<p class="text-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+                                        08:00 AM - Balai Warga
+                                    </p>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center min-w-[48px]">
+<span class="text-xs font-semibold text-on-surface-variant uppercase">Nov</span>
+<span class="text-2xl font-black text-on-surface-variant opacity-70 leading-none mt-1">02</span>
+</div>
+<div class="border-l-2 border-surface-variant pl-4 py-1">
+<h4 class="font-semibold text-on-surface mb-1">Neighborhood Security Meeting</h4>
+<p class="text-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+                                        19:30 PM - Pos Satpam
+                                    </p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 bg-surface-container-highest text-on-surface rounded-full py-2 px-4 font-semibold text-sm hover:bg-surface-dim transition-colors no-border">
+                            Full Calendar
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
